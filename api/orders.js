@@ -256,7 +256,6 @@ function buildOrderEmailHtml(order) {
                     src="https://www.tif0.online/email-logo.webp"
                     alt="TIF0"
                     width="180"
-                    style="display:block;margin:0 auto;width:180px;max-width:180px;height:auto;border:0;outline:none;text-decoration:none;"
                   />
 
                   <div style="margin-top:12px;font-size:12px;font-weight:900;letter-spacing:4px;color:#000000;text-transform:uppercase;">
