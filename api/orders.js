@@ -253,7 +253,7 @@ function buildOrderEmailHtml(order) {
               <tr>
                 <td style="background:#ffffff;padding:34px 28px;text-align:center;">
                   <img
-                    src="https://www.tif0.online/email-logo.webp"
+                    src="https://www.tif0.online/email-logo.png"
                     alt="TIF0"
                     width="180"
                   />
