@@ -759,10 +759,24 @@ function HomePage({ addToCart }) {
     .filter((product) => product.category === PRODUCT_CATEGORIES.JERSEYS)
     .slice(0, 3);
 
+  const sectionButtonClass =
+    "mt-2 flex h-10 w-fit items-center justify-center rounded-full px-8 text-[10px] font-black uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98]";
+
+  const sectionButtonStyle = {
+    backgroundColor: ACCENT,
+    color: "#ffffff",
+    letterSpacing: "0.05em",
+    fontFamily: "Inter, Arial, sans-serif",
+    fontSize: "16px",
+    fontWeight: 700,
+    lineHeight: "1",
+    WebkitTextStroke: "0.15px currentColor",
+    textDecoration: "none",
+  };
+
   return (
     <div className="page-section bg-white">
       <HeroSection />
-
       <StorePromoStrip />
 
       <SectionHeader
@@ -770,7 +784,6 @@ function HomePage({ addToCart }) {
         title="Top picks this week"
         description="A cleaner product grid with proper spacing, consistent image sizing, and a more realistic shop layout."
       />
-
       <ProductGrid items={featuredProducts} addToCart={addToCart} />
 
       <LookbookBand />
@@ -780,25 +793,10 @@ function HomePage({ addToCart }) {
         title="Shop statement flags"
         description="Built for rooms, events, content backdrops, and brand-heavy everyday styling."
       >
-        <Link
-          to="/flags"
-          className="mt-2 flex h-10 w-fit items-center justify-center rounded-full px-8 text-[10px] font-black uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98]"
-          style={{
-            backgroundColor: ACCENT,
-            color: "#ffffff",
-            letterSpacing: "0.05em",
-            fontFamily: "Inter, Arial, sans-serif",
-            fontSize: "16px",
-            fontWeight: 700,
-            lineHeight: "1",
-            WebkitTextStroke: "0.15px currentColor",
-            textDecoration: "none",
-          }}
-        >
+        <Link to="/flags" className={sectionButtonClass} style={sectionButtonStyle}>
           SHOP FLAGS
         </Link>
       </SectionHeader>
-
       <ProductGrid items={flagProducts} addToCart={addToCart} />
 
       <SectionHeader
@@ -806,25 +804,10 @@ function HomePage({ addToCart }) {
         title="Premium jersey cuts"
         description="Oversized silhouettes, breathable textures, and easy styling across the full collection."
       >
-        <Link
-          to="/jerseys"
-          className="mt-2 flex h-10 w-fit items-center justify-center rounded-full px-8 text-[10px] font-black uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98]"
-          style={{
-            backgroundColor: ACCENT,
-            color: "#ffffff",
-            letterSpacing: "0.05em",
-            fontFamily: "Inter, Arial, sans-serif",
-            fontSize: "16px",
-            fontWeight: 700,
-            lineHeight: "1",
-            WebkitTextStroke: "0.15px currentColor",
-            textDecoration: "none",
-          }}
-        >
+        <Link to="/jerseys" className={sectionButtonClass} style={sectionButtonStyle}>
           SHOP JERSEYS
         </Link>
       </SectionHeader>
-
       <ProductGrid items={jerseyProducts} addToCart={addToCart} />
     </div>
   );
@@ -850,6 +833,60 @@ function StorePromoStrip() {
   );
 }
 
+function CollectionTiles() {
+  const tiles = [
+    {
+      title: "Jerseys",
+      buttonLabel: "Shop Jerseys",
+      text: "Explore the latest Tif0 jerseys.",
+      href: "/jerseys",
+      image: "/collection-jersey.webp",
+    },
+    {
+      title: "Flags",
+      buttonLabel: "Shop Flags",
+      text: "Browse Tif0 flags.",
+      href: "/flags",
+      image: "/collection-flags.webp",
+    },
+  ];
+
+  return (
+    <section className="store-container pt-10 pb-0">
+      <div className="mx-auto grid w-fit grid-cols-1 justify-center gap-x-8 gap-y-2 md:grid-cols-2">
+        {tiles.map((tile) => (
+          <Link
+            key={tile.title}
+            to={tile.href}
+            aria-label={tile.buttonLabel}
+            className="group relative h-[460px] w-[300px] overflow-hidden rounded-[22px] border-2 text-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            style={{ borderColor: ACCENT, backgroundColor: "#111111" }}
+          >
+            <SmartImage
+              src={tile.image}
+              alt={tile.title}
+              fit="cover"
+              className="absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-110"
+              height="100%"
+            />
+
+            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-black/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+
+            <div className="absolute inset-0 z-200 flex items-center justify-center p-6 text-center sm:p-7">
+              <span
+                className="mx-auto inline-flex w-fit rounded-full px-6 py-3 text-xs font-black uppercase text-white shadow-lg transition duration-300 group-hover:scale-105 group-hover:brightness-110"
+                style={{ backgroundColor: ACCENT, letterSpacing: "0.22em" }}
+              >
+                {tile.buttonLabel}
+              </span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 function LookbookBand() {
   return (
@@ -1458,11 +1495,7 @@ function SectionHeader({ eyebrow, title, description, children }) {
         {title}
       </h2>
 
-      {children ? (
-        <div className="mt-1 mb-7">
-          {children}
-        </div>
-      ) : null}
+      {children ? <div className="mt-1 mb-7">{children}</div> : null}
 
       {description ? (
         <p className="mx-auto mt-4 max-w-2xl text-neutral-600">
@@ -1472,7 +1505,6 @@ function SectionHeader({ eyebrow, title, description, children }) {
     </div>
   );
 }
-
 
 function getProductGallery(product) {
   const gallery = product.gallery || product.images || {};
@@ -2044,8 +2076,11 @@ const checkoutRedButtonStyle = {
   color: "#ffffff",
   letterSpacing: "0.05em",
   fontFamily: "Inter, Arial, sans-serif",
-  fontWeight: 600,
+  fontSize: "16px",
+  fontWeight: 700,
+  lineHeight: "1",
   WebkitTextStroke: "0.15px currentColor",
+  textDecoration: "none",
 };
 
 const checkoutOutlineButtonStyle = {
@@ -2054,8 +2089,11 @@ const checkoutOutlineButtonStyle = {
   backgroundColor: "#ffffff",
   letterSpacing: "0.05em",
   fontFamily: "Inter, Arial, sans-serif",
-  fontWeight: 600,
+  fontSize: "16px",
+  fontWeight: 700,
+  lineHeight: "1",
   WebkitTextStroke: "0.15px currentColor",
+  textDecoration: "none",
 };
 
 function CartPage({ cart, updateQuantity, removeFromCart }) {
@@ -2084,26 +2122,21 @@ function CartPage({ cart, updateQuantity, removeFromCart }) {
                 className={CHECKOUT_CARD_CLASS}
                 style={{ borderColor: ACCENT }}
               >
-                <div className="flex justify-center">
-                  <SmartImage
-                    src={item.image}
-                    alt={item.name}
-                    fit="cover"
-                    className="w-full rounded-[18px]"
-                    aspectRatio="1 / 1"
-                    minHeight={240}
-                    maxHeight={240}
-                  />
-                </div>
+                <SmartImage
+                  src={item.image}
+                  alt={item.name}
+                  fit="cover"
+                  className="w-full rounded-[18px]"
+                  aspectRatio="1 / 1"
+                  minHeight={240}
+                  maxHeight={240}
+                />
 
                 <div className="mt-4 flex items-start justify-between gap-4">
                   <div className="text-left">
                     <p
                       className="text-[9px] font-black uppercase"
-                      style={{
-                        color: BANGLADESH_GREEN,
-                        letterSpacing: "0.18em",
-                      }}
+                      style={{ color: BANGLADESH_GREEN, letterSpacing: "0.18em" }}
                     >
                       {item.category}
                     </p>
@@ -2113,10 +2146,7 @@ function CartPage({ cart, updateQuantity, removeFromCart }) {
                     </h2>
                   </div>
 
-                  <p
-                    className="shrink-0 text-xl font-black"
-                    style={{ color: ACCENT }}
-                  >
+                  <p className="shrink-0 text-xl font-black" style={{ color: ACCENT }}>
                     {CURRENCY.format(item.price * item.quantity)}
                   </p>
                 </div>
@@ -2135,10 +2165,7 @@ function CartPage({ cart, updateQuantity, removeFromCart }) {
                 {item.selectedCountries?.length > 0 ? (
                   <p
                     className="mt-2 text-left text-[10px] font-black uppercase"
-                    style={{
-                      color: BANGLADESH_GREEN,
-                      letterSpacing: "0.14em",
-                    }}
+                    style={{ color: BANGLADESH_GREEN, letterSpacing: "0.14em" }}
                   >
                     Flags: {item.selectedCountries.join(", ")}
                   </p>
@@ -2154,6 +2181,7 @@ function CartPage({ cart, updateQuantity, removeFromCart }) {
                       onClick={() => updateQuantity(getCartItemKey(item), -1)}
                       className="flex h-6 w-6 items-center justify-center transition"
                       style={{ color: ACCENT }}
+                      aria-label="Decrease quantity"
                     >
                       <MinusIcon size={18} />
                     </button>
@@ -2170,6 +2198,7 @@ function CartPage({ cart, updateQuantity, removeFromCart }) {
                       onClick={() => updateQuantity(getCartItemKey(item), 1)}
                       className="flex h-6 w-6 items-center justify-center transition"
                       style={{ color: ACCENT }}
+                      aria-label="Increase quantity"
                     >
                       <PlusIcon size={18} />
                     </button>
@@ -2179,10 +2208,8 @@ function CartPage({ cart, updateQuantity, removeFromCart }) {
                     type="button"
                     onClick={() => removeFromCart(getCartItemKey(item))}
                     className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-full border-2 transition-all duration-300 hover:-translate-y-0.5"
-                    style={{
-                      borderColor: ACCENT,
-                      color: ACCENT,
-                    }}
+                    style={{ borderColor: ACCENT, color: ACCENT }}
+                    aria-label="Remove item"
                   >
                     <TrashIcon size={18} />
                   </button>
@@ -2239,10 +2266,7 @@ function DetailsPage({ cart, form, setForm }) {
       description="Shipping information for your order."
     >
       <div className={CHECKOUT_GRID_CLASS}>
-        <div
-          className={CHECKOUT_CARD_CLASS}
-          style={{ borderColor: ACCENT }}
-        >
+        <div className={CHECKOUT_CARD_CLASS} style={{ borderColor: ACCENT }}>
           <div className="text-center">
             <p
               className="text-xs font-black uppercase"
@@ -2259,9 +2283,7 @@ function DetailsPage({ cart, form, setForm }) {
           <div className="mt-8 space-y-5">
             <div className="grid gap-5 md:grid-cols-2">
               <label>
-                <span className={labelClass} style={labelStyle}>
-                  First Name
-                </span>
+                <span className={labelClass} style={labelStyle}>First Name</span>
                 <input
                   name="firstName"
                   value={form.firstName}
@@ -2273,9 +2295,7 @@ function DetailsPage({ cart, form, setForm }) {
               </label>
 
               <label>
-                <span className={labelClass} style={labelStyle}>
-                  Last Name
-                </span>
+                <span className={labelClass} style={labelStyle}>Last Name</span>
                 <input
                   name="lastName"
                   value={form.lastName}
@@ -2289,9 +2309,7 @@ function DetailsPage({ cart, form, setForm }) {
 
             <div className="grid gap-5 md:grid-cols-2">
               <label>
-                <span className={labelClass} style={labelStyle}>
-                  Email
-                </span>
+                <span className={labelClass} style={labelStyle}>Email</span>
                 <input
                   name="email"
                   value={form.email}
@@ -2303,9 +2321,7 @@ function DetailsPage({ cart, form, setForm }) {
               </label>
 
               <label>
-                <span className={labelClass} style={labelStyle}>
-                  Phone
-                </span>
+                <span className={labelClass} style={labelStyle}>Phone</span>
                 <input
                   name="phone"
                   value={form.phone}
@@ -2319,9 +2335,7 @@ function DetailsPage({ cart, form, setForm }) {
 
             <div className="grid gap-5 md:grid-cols-2">
               <label>
-                <span className={labelClass} style={labelStyle}>
-                  Address
-                </span>
+                <span className={labelClass} style={labelStyle}>Address</span>
                 <input
                   name="address"
                   value={form.address}
@@ -2333,9 +2347,7 @@ function DetailsPage({ cart, form, setForm }) {
               </label>
 
               <label>
-                <span className={labelClass} style={labelStyle}>
-                  Apartment
-                </span>
+                <span className={labelClass} style={labelStyle}>Apartment</span>
                 <input
                   name="apartment"
                   value={form.apartment}
@@ -2349,9 +2361,7 @@ function DetailsPage({ cart, form, setForm }) {
 
             <div className="grid gap-5 md:grid-cols-2">
               <label>
-                <span className={labelClass} style={labelStyle}>
-                  City
-                </span>
+                <span className={labelClass} style={labelStyle}>City</span>
                 <input
                   name="city"
                   value={form.city}
@@ -2363,9 +2373,7 @@ function DetailsPage({ cart, form, setForm }) {
               </label>
 
               <label>
-                <span className={labelClass} style={labelStyle}>
-                  ZIP Code
-                </span>
+                <span className={labelClass} style={labelStyle}>ZIP Code</span>
                 <input
                   name="zip"
                   value={form.zip}
@@ -2443,10 +2451,7 @@ function ReviewPage({ cart, customer, clearCart }) {
       description="Review your products before placing your order."
     >
       <div className={CHECKOUT_GRID_CLASS}>
-        <div
-          className={CHECKOUT_CARD_CLASS}
-          style={{ borderColor: ACCENT }}
-        >
+        <div className={CHECKOUT_CARD_CLASS} style={{ borderColor: ACCENT }}>
           <div className="text-center">
             <p
               className="text-xs font-black uppercase"
@@ -2482,10 +2487,7 @@ function ReviewPage({ cart, customer, clearCart }) {
                     <div className="text-left">
                       <p
                         className="text-[9px] font-black uppercase"
-                        style={{
-                          color: BANGLADESH_GREEN,
-                          letterSpacing: "0.18em",
-                        }}
+                        style={{ color: BANGLADESH_GREEN, letterSpacing: "0.18em" }}
                       >
                         {item.category}
                       </p>
@@ -2495,10 +2497,7 @@ function ReviewPage({ cart, customer, clearCart }) {
                       </h2>
                     </div>
 
-                    <p
-                      className="shrink-0 text-xl font-black"
-                      style={{ color: ACCENT }}
-                    >
+                    <p className="shrink-0 text-xl font-black" style={{ color: ACCENT }}>
                       {CURRENCY.format(item.price * item.quantity)}
                     </p>
                   </div>
@@ -2513,6 +2512,15 @@ function ReviewPage({ cart, customer, clearCart }) {
                   >
                     Size: {item.selectedSizeLabel || item.selectedSize || "One Size"}
                   </p>
+
+                  {item.selectedCountries?.length > 0 ? (
+                    <p
+                      className="mt-2 text-left text-[10px] font-black uppercase"
+                      style={{ color: BANGLADESH_GREEN, letterSpacing: "0.14em" }}
+                    >
+                      Flags: {item.selectedCountries.join(", ")}
+                    </p>
+                  ) : null}
 
                   <p
                     className="mt-4 text-left text-[10px] font-black uppercase"
@@ -2555,13 +2563,135 @@ function ReviewPage({ cart, customer, clearCart }) {
   );
 }
 
+function SuccessPage({ clearCart }) {
+  useEffect(() => {
+    clearCart();
+  }, [clearCart]);
+
+  return (
+    <CheckoutLayout
+      step={4}
+      title="Order Complete"
+      description="Your order has been submitted successfully."
+    >
+      <div
+        className="mx-auto flex w-full max-w-[520px] flex-col items-center rounded-[28px] border-2 bg-white p-10 text-center shadow-xl"
+        style={{ borderColor: ACCENT }}
+      >
+        <CheckCircleIcon
+          className="mx-auto"
+          size={70}
+          style={{ color: "#da291c" }}
+        />
+
+        <h2 className="display-font mt-6 text-center text-7xl uppercase leading-none">
+          Thank You
+        </h2>
+
+        <p className="mx-auto mt-5 max-w-lg text-center text-neutral-600">
+          Your order request has been received.
+        </p>
+
+        <Link
+          to="/"
+          className={`mt-10 flex items-center justify-center ${CHECKOUT_BUTTON_CLASS}`}
+          style={checkoutRedButtonStyle}
+        >
+          Back Home
+        </Link>
+      </div>
+    </CheckoutLayout>
+  );
+}
+
+function CheckoutButton({ children, onClick, disabled, type = "button" }) {
+  return (
+    <motion.button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      whileHover={!disabled ? { y: -2, scale: 1.02 } : {}}
+      whileTap={!disabled ? { scale: 0.98 } : {}}
+      transition={{ duration: 0.2 }}
+      className={CHECKOUT_BUTTON_CLASS}
+      style={checkoutRedButtonStyle}
+    >
+      {children}
+    </motion.button>
+  );
+}
+
+function CheckoutLayout({ step, title, description, children }) {
+  const steps = ["Cart", "Details", "Review", "Done"];
+
+  return (
+    <section className="w-full bg-white">
+      <div className="store-container py-16">
+        <div className="mb-12 flex flex-col items-center text-center">
+          <p
+            className="text-sm font-black uppercase"
+            style={{ color: ACCENT, letterSpacing: "0.35em" }}
+          >
+            Checkout
+          </p>
+
+          <h1 className="display-font mt-3 text-center text-6xl uppercase leading-none sm:text-7xl">
+            {title}
+          </h1>
+
+          <p className="mx-auto mt-4 max-w-2xl text-center text-neutral-600">
+            {description}
+          </p>
+        </div>
+
+        <div className="mx-auto mb-12 flex max-w-4xl flex-wrap items-center justify-center gap-3">
+          {steps.map((label, index) => {
+            const active = index + 1 <= step;
+
+            return (
+              <div key={label} className="flex items-center gap-3">
+                <div
+                  className="flex h-11 w-11 items-center justify-center rounded-full border-2 text-sm font-black transition"
+                  style={{
+                    backgroundColor: active ? ACCENT : "#ffffff",
+                    borderColor: ACCENT,
+                    color: active ? "#ffffff" : ACCENT,
+                  }}
+                >
+                  {index + 1}
+                </div>
+
+                <span
+                  className="hidden text-xs font-black uppercase sm:inline"
+                  style={{
+                    color: active ? ACCENT : "#9ca3af",
+                    letterSpacing: "0.16em",
+                  }}
+                >
+                  {label}
+                </span>
+
+                {index < steps.length - 1 ? (
+                  <div className="hidden h-[2px] w-10 bg-neutral-200 sm:block" />
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+
+        {children}
+      </div>
+    </section>
+  );
+}
+
 function OrderSummary({ subtotal, actionLabel, onAction, disabled, helperText }) {
   const shipping = 0;
   const total = subtotal + shipping;
 
   return (
     <aside
-      className="mx-auto w-full max-w-[520px] rounded-[28px] border-2 bg-white p-5 shadow-md transition-all duration-300 hover:shadow-xl lg:sticky lg:top-[120px]"
+      className={`${CHECKOUT_CARD_CLASS} h-fit transition-all duration-300 hover:shadow-xl lg:sticky lg:top-[120px]`}
       style={{ borderColor: ACCENT }}
     >
       <p
@@ -2602,85 +2732,12 @@ function OrderSummary({ subtotal, actionLabel, onAction, disabled, helperText })
         </p>
       ) : null}
 
-      <button
-        type="button"
-        onClick={onAction}
-        disabled={disabled}
-        className="mt-6 w-full rounded-full border-2 px-6 py-3 text-[10px] font-black uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
-        style={{
-          backgroundColor: ACCENT,
-          borderColor: ACCENT,
-          color: "#ffffff",
-          letterSpacing: "0.05em",
-          fontFamily: "Inter, Arial, sans-serif",
-          fontSize: "16px",
-          fontWeight: 700,
-          lineHeight: "1",
-          WebkitTextStroke: "0.15px currentColor",
-          textDecoration: "none",
-        }}
-      >
-        {actionLabel}
-      </button>
-    </aside>
-  );
-}
-
-function CheckoutButton({ children, onClick, disabled, type = "button" }) {
-  return (
-    <motion.button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      whileHover={!disabled ? { y: -2, scale: 1.02 } : {}}
-      whileTap={!disabled ? { scale: 0.98 } : {}}
-      transition={{ duration: 0.2 }}
-      className={CHECKOUT_BUTTON_CLASS}
-      style={checkoutRedButtonStyle}
-    >
-      {children}
-    </motion.button>
-  );
-}
-
-function SuccessPage({ clearCart }) {
-  useEffect(() => {
-    clearCart();
-  }, [clearCart]);
-
-  return (
-    <CheckoutLayout
-      step={4}
-      title="Order Complete"
-      description="Your order has been submitted successfully."
-    >
-      <div
-        className="mx-auto flex w-full max-w-[520px] flex-col items-center rounded-[28px] border-2 bg-white p-10 text-center shadow-xl"
-        style={{ borderColor: ACCENT }}
-      >
-        <CheckCircleIcon
-          className="mx-auto"
-          size={70}
-          style={{ color: "#da291c" }}
-        />
-
-        <h2 className="display-font mt-6 text-center text-7xl uppercase leading-none">
-          Thank You
-        </h2>
-
-        <p className="mx-auto mt-5 max-w-lg text-center text-neutral-600">
-          Your order request has been received.
-        </p>
-
-        <Link
-          to="/"
-          className={`mt-10 flex ${CHECKOUT_BUTTON_CLASS} items-center justify-center`}
-          style={checkoutRedButtonStyle}
-        >
-          Back Home
-        </Link>
+      <div className="mt-6">
+        <CheckoutButton onClick={onAction} disabled={disabled}>
+          {actionLabel}
+        </CheckoutButton>
       </div>
-    </CheckoutLayout>
+    </aside>
   );
 }
 
