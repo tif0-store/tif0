@@ -750,9 +750,11 @@ function CartNotification({ message }) {
 
 function HomePage({ addToCart }) {
   const featuredProducts = products.filter((product) => product.featured);
+
   const flagProducts = products
     .filter((product) => product.category === PRODUCT_CATEGORIES.FLAGS)
     .slice(0, 3);
+
   const jerseyProducts = products
     .filter((product) => product.category === PRODUCT_CATEGORIES.JERSEYS)
     .slice(0, 3);
@@ -760,40 +762,55 @@ function HomePage({ addToCart }) {
   return (
     <div className="page-section bg-white">
       <HeroSection />
+
       <StorePromoStrip />
+
       <SectionHeader
         eyebrow="Featured drop"
         title="Top picks this week"
-        <section className="store-container py-10">
-          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
-              to="/jerseys"
-              className="inline-flex min-w-[220px] items-center justify-center rounded-full px-8 py-4 text-sm font-black uppercase text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:brightness-110"
-              style={{
-                backgroundColor: ACCENT,
-                letterSpacing: "0.18em",
-              }}
-            >
-              Shop Jerseys
-            </Link>
-          </div>
-        </section>
         description="A cleaner product grid with proper spacing, consistent image sizing, and a more realistic shop layout."
       />
+
       <ProductGrid items={featuredProducts} addToCart={addToCart} />
+
       <LookbookBand />
-      <CollectionTiles />
+
       <SectionHeader
         eyebrow="Flags"
         title="Shop statement flags"
         description="Built for rooms, events, content backdrops, and brand-heavy everyday styling."
-      />
+      >
+        <Link
+          to="/flags"
+          className="mt-5 inline-flex min-w-[220px] items-center justify-center rounded-full px-8 py-4 text-sm font-black uppercase text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:brightness-110"
+          style={{
+            backgroundColor: ACCENT,
+            letterSpacing: "0.18em",
+          }}
+        >
+          Shop Flags
+        </Link>
+      </SectionHeader>
+
       <ProductGrid items={flagProducts} addToCart={addToCart} />
+
       <SectionHeader
         eyebrow="Jerseys"
         title="Premium jersey cuts"
         description="Oversized silhouettes, breathable textures, and easy styling across the full collection."
-      />
+      >
+        <Link
+          to="/jerseys"
+          className="mt-5 inline-flex min-w-[220px] items-center justify-center rounded-full px-8 py-4 text-sm font-black uppercase text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:brightness-110"
+          style={{
+            backgroundColor: ACCENT,
+            letterSpacing: "0.18em",
+          }}
+        >
+          Shop Jerseys
+        </Link>
+      </SectionHeader>
+
       <ProductGrid items={jerseyProducts} addToCart={addToCart} />
     </div>
   );
@@ -1413,10 +1430,13 @@ function CategoryHero({ title, description, image, fit = "cover" }) {
   );
 }
 
-function SectionHeader({ eyebrow, title, description }) {
+function SectionHeader({ eyebrow, title, description, children }) {
   return (
     <div className="store-container flex flex-col items-center pt-14 text-center">
-      <p className="text-sm uppercase text-red-700" style={{ letterSpacing: "0.35em" }}>
+      <p
+        className="text-sm uppercase text-red-700"
+        style={{ letterSpacing: "0.35em" }}
+      >
         {eyebrow}
       </p>
 
@@ -1424,7 +1444,13 @@ function SectionHeader({ eyebrow, title, description }) {
         {title}
       </h2>
 
-      {description ? <p className="mx-auto mt-4 max-w-2xl text-neutral-600">{description}</p> : null}
+      {children}
+
+      {description ? (
+        <p className="mx-auto mt-4 max-w-2xl text-neutral-600">
+          {description}
+        </p>
+      ) : null}
     </div>
   );
 }
