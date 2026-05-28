@@ -764,6 +764,20 @@ function HomePage({ addToCart }) {
       <SectionHeader
         eyebrow="Featured drop"
         title="Top picks this week"
+        <section className="store-container py-10">
+          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link
+              to="/jerseys"
+              className="inline-flex min-w-[220px] items-center justify-center rounded-full px-8 py-4 text-sm font-black uppercase text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:brightness-110"
+              style={{
+                backgroundColor: ACCENT,
+                letterSpacing: "0.18em",
+              }}
+            >
+              Shop Jerseys
+            </Link>
+          </div>
+        </section>
         description="A cleaner product grid with proper spacing, consistent image sizing, and a more realistic shop layout."
       />
       <ProductGrid items={featuredProducts} addToCart={addToCart} />
@@ -805,60 +819,6 @@ function StorePromoStrip() {
   );
 }
 
-function CollectionTiles() {
-  const tiles = [
-    {
-      title: "Jerseys",
-      buttonLabel: "Shop Jerseys",
-      text: "Explore the latest Tif0 jerseys.",
-      href: "/jerseys",
-      image: "/collection-jersey.webp",
-    },
-    {
-      title: "Flags",
-      buttonLabel: "Shop Flags",
-      text: "Browse Tif0 flags.",
-      href: "/flags",
-      image: "/collection-flags.webp",
-    },
-  ];
-
-  return (
-    <section className="store-container pt-10 pb-0">
-      <div className="mx-auto grid w-fit grid-cols-1 justify-center gap-x-8 gap-y-2 md:grid-cols-2">
-        {tiles.map((tile) => (
-          <Link
-            key={tile.title}
-            to={tile.href}
-            aria-label={tile.buttonLabel}
-            className="group relative h-[460px] w-[300px] overflow-hidden rounded-[22px] border-2 text-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-            style={{ borderColor: ACCENT, backgroundColor: "#111111" }}
-          >
-            <SmartImage
-              src={tile.image}
-              alt={tile.title}
-              fit="cover"
-              className="absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-110"
-              height="100%"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-black/10" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-
-            <div className="absolute inset-0 z-200 flex items-center justify-center p-6 text-center sm:p-7">
-              <span
-                className="mx-auto inline-flex w-fit rounded-full px-6 py-3 text-xs font-black uppercase text-white shadow-lg transition duration-300 group-hover:scale-105 group-hover:brightness-110"
-                style={{ backgroundColor: ACCENT, letterSpacing: "0.22em" }}
-              >
-                {tile.buttonLabel}
-              </span>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 function LookbookBand() {
   return (
