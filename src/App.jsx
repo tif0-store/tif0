@@ -781,14 +781,20 @@ function HomePage({ addToCart }) {
         description="Built for rooms, events, content backdrops, and brand-heavy everyday styling."
       >
         <Link
-          to="/flags"
-          className="mt-5 inline-flex min-w-[220px] items-center justify-center rounded-full px-8 py-4 text-sm font-black uppercase text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:brightness-110"
+          to="/jerseys"
+          className="mt-2 inline-flex h-10 items-center justify-center rounded-full px-8 text-[10px] font-black uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98]"
           style={{
             backgroundColor: ACCENT,
-            letterSpacing: "0.18em",
+            letterSpacing: "0.05em",
+            fontFamily: "Inter, Arial, sans-serif",
+            fontSize: "16px",
+            fontWeight: 700,
+            lineHeight: "1",
+            WebkitTextStroke: "0.15px currentColor",
+            textDecoration: "none",
           }}
         >
-          Shop Flags
+          SHOP JERSEYS
         </Link>
       </SectionHeader>
 
@@ -800,14 +806,20 @@ function HomePage({ addToCart }) {
         description="Oversized silhouettes, breathable textures, and easy styling across the full collection."
       >
         <Link
-          to="/jerseys"
-          className="mt-5 inline-flex min-w-[220px] items-center justify-center rounded-full px-8 py-4 text-sm font-black uppercase text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:brightness-110"
+          to="/flags"
+          className="mt-2 inline-flex h-10 items-center justify-center rounded-full px-8 text-[10px] font-black uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98]"
           style={{
             backgroundColor: ACCENT,
-            letterSpacing: "0.18em",
+            letterSpacing: "0.05em",
+            fontFamily: "Inter, Arial, sans-serif",
+            fontSize: "16px",
+            fontWeight: 700,
+            lineHeight: "1",
+            WebkitTextStroke: "0.15px currentColor",
+            textDecoration: "none",
           }}
         >
-          Shop Jerseys
+          SHOP FLAGS
         </Link>
       </SectionHeader>
 
