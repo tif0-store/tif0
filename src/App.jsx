@@ -2559,7 +2559,7 @@ function OrderSummary({ subtotal, actionLabel, onAction, disabled, helperText })
 
   return (
     <aside
-      className={`${CHECKOUT_CARD_CLASS} sticky top-[120px] h-fit transition-all duration-300 hover:shadow-xl`}
+      className="mx-auto w-full max-w-[520px] rounded-[28px] border-2 bg-white p-5 shadow-md transition-all duration-300 hover:shadow-xl lg:sticky lg:top-[120px]"
       style={{ borderColor: ACCENT }}
     >
       <p
@@ -2600,11 +2600,26 @@ function OrderSummary({ subtotal, actionLabel, onAction, disabled, helperText })
         </p>
       ) : null}
 
-      <div className="mt-6">
-        <CheckoutButton onClick={onAction} disabled={disabled}>
-          {actionLabel}
-        </CheckoutButton>
-      </div>
+      <button
+        type="button"
+        onClick={onAction}
+        disabled={disabled}
+        className="mt-6 w-full rounded-full border-2 px-6 py-3 text-[10px] font-black uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+        style={{
+          backgroundColor: ACCENT,
+          borderColor: ACCENT,
+          color: "#ffffff",
+          letterSpacing: "0.05em",
+          fontFamily: "Inter, Arial, sans-serif",
+          fontSize: "16px",
+          fontWeight: 700,
+          lineHeight: "1",
+          WebkitTextStroke: "0.15px currentColor",
+          textDecoration: "none",
+        }}
+      >
+        {actionLabel}
+      </button>
     </aside>
   );
 }
