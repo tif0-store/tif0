@@ -781,22 +781,22 @@ function HomePage({ addToCart }) {
         description="Built for rooms, events, content backdrops, and brand-heavy everyday styling."
       >
         <Link
-  to="/jerseys"
-  className="mt-2 flex h-10 w-fit items-center justify-center rounded-full px-8 text-[10px] font-black uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98]"
-  style={{
-    backgroundColor: ACCENT,
-    color: "#ffffff",
-    letterSpacing: "0.05em",
-    fontFamily: "Inter, Arial, sans-serif",
-    fontSize: "16px",
-    fontWeight: 700,
-    lineHeight: "1",
-    WebkitTextStroke: "0.15px currentColor",
-    textDecoration: "none",
-  }}
->
-  SHOP JERSEYS
-</Link>
+          to="/flags"
+          className="mt-2 flex h-10 w-fit items-center justify-center rounded-full px-8 text-[10px] font-black uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98]"
+          style={{
+            backgroundColor: ACCENT,
+            color: "#ffffff",
+            letterSpacing: "0.05em",
+            fontFamily: "Inter, Arial, sans-serif",
+            fontSize: "16px",
+            fontWeight: 700,
+            lineHeight: "1",
+            WebkitTextStroke: "0.15px currentColor",
+            textDecoration: "none",
+          }}
+        >
+          SHOP FLAGS
+        </Link>
       </SectionHeader>
 
       <ProductGrid items={flagProducts} addToCart={addToCart} />
@@ -807,22 +807,22 @@ function HomePage({ addToCart }) {
         description="Oversized silhouettes, breathable textures, and easy styling across the full collection."
       >
         <Link
-  to="/flags"
-  className="mt-2 flex h-10 w-fit items-center justify-center rounded-full px-8 text-[10px] font-black uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98]"
-  style={{
-    backgroundColor: ACCENT,
-    color: "#ffffff",
-    letterSpacing: "0.05em",
-    fontFamily: "Inter, Arial, sans-serif",
-    fontSize: "16px",
-    fontWeight: 700,
-    lineHeight: "1",
-    WebkitTextStroke: "0.15px currentColor",
-    textDecoration: "none",
-  }}
->
-  SHOP FLAGS
-</Link>
+          to="/jerseys"
+          className="mt-2 flex h-10 w-fit items-center justify-center rounded-full px-8 text-[10px] font-black uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98]"
+          style={{
+            backgroundColor: ACCENT,
+            color: "#ffffff",
+            letterSpacing: "0.05em",
+            fontFamily: "Inter, Arial, sans-serif",
+            fontSize: "16px",
+            fontWeight: 700,
+            lineHeight: "1",
+            WebkitTextStroke: "0.15px currentColor",
+            textDecoration: "none",
+          }}
+        >
+          SHOP JERSEYS
+        </Link>
       </SectionHeader>
 
       <ProductGrid items={jerseyProducts} addToCart={addToCart} />
@@ -1458,9 +1458,11 @@ function SectionHeader({ eyebrow, title, description, children }) {
         {title}
       </h2>
 
-      <div className="mt-1 mb-7">
-        {children}
-      </div>
+      {children ? (
+        <div className="mt-1 mb-7">
+          {children}
+        </div>
+      ) : null}
 
       {description ? (
         <p className="mx-auto mt-4 max-w-2xl text-neutral-600">
