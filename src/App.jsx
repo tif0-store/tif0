@@ -782,7 +782,7 @@ function HomePage({ addToCart }) {
       >
         <Link
           to="/jerseys"
-          className="mt-2 inline-flex h-10 items-center justify-center rounded-full px-8 text-[10px] font-black uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98]"
+          className="mt-2 inline-flex h-10 items-center justify-center rounded-full px-8 text-[10px] font-white uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98]"
           style={{
             backgroundColor: ACCENT,
             letterSpacing: "0.05em",
@@ -807,7 +807,7 @@ function HomePage({ addToCart }) {
       >
         <Link
           to="/flags"
-          className="mt-2 inline-flex h-10 items-center justify-center rounded-full px-8 text-[10px] font-black uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98]"
+          className="mt-2 inline-flex h-10 items-center justify-center rounded-full px-8 text-[10px] font-white uppercase text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:scale-[0.98]"
           style={{
             backgroundColor: ACCENT,
             letterSpacing: "0.05em",
