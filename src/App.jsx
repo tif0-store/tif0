@@ -1454,11 +1454,13 @@ function SectionHeader({ eyebrow, title, description, children }) {
         {eyebrow}
       </p>
 
-      <h2 className="mt-4 uppercase text-8xl font-black tracking-tight text-black sm:text-5xl">
+      <h2 className="mt-2 uppercase text-8xl font-black tracking-tight text-black sm:text-5xl">
         {title}
       </h2>
 
-      {children}
+      <div className="mt-1 mb-7">
+        {children}
+      </div>
 
       {description ? (
         <p className="mx-auto mt-4 max-w-2xl text-neutral-600">
